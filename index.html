@@ -89,6 +89,8 @@ body.noinfo #b-info{background:rgba(16,42,67,.12)}
 .xbtn:hover{background:#fff}
 #yearinfo,#note{padding-right:40px!important}
 body[data-screen=home] #top .gonly,body[data-screen=result] #top .gonly{display:none}
+@media(max-width:560px){#b-full,#b-info,.prog{display:none!important}#top .hspacer{flex:1}.stat{flex:none;padding:0 5px}.stat small{white-space:nowrap}}
+@media(max-width:1280px) and (min-width:901px){#top .brand{display:none}.ib.wide span{display:none}.ib.wide{width:44px;padding:0;justify-content:center}.stat{flex:none}}
 @media(max-width:900px){#top{left:8px;right:8px;top:8px;height:54px;gap:6px;padding:0 8px}#top .brand{display:none}.stat{padding:0 6px}.stat strong{font-size:15px}.stat small{font-size:10px}.ib{width:40px;height:40px}.ib.wide span{display:none}#st-correct{display:none}}
 </style>
 <header id="top" class="glass">
@@ -116,10 +118,11 @@ body[data-screen=home] #top .gonly,body[data-screen=result] #top .gonly{display:
 #home .motto{font-style:italic;color:#5b4a2a;margin:0;font-weight:600}
 #home ol{margin:0;padding:0;list-style:none;display:grid;gap:9px}
 #home li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:clamp(12px,1.65vh,14px)}
-#home ol{gap:clamp(4px,1vh,9px)!important}#home .gbtn{padding:clamp(10px,2vh,18px) 20px;font-size:clamp(15px,2.1vh,19px)}
+#home ol{gap:clamp(4px,1vh,9px)!important}#home .gbtn{padding:clamp(10px,2vh,18px) 14px;font-size:clamp(14px,min(2.1vh,1.55vw),19px)}
+.pbtns .gbtn,.pbtns .sbtn{letter-spacing:.02em;white-space:normal;padding-left:10px;padding-right:10px}
 @media(max-height:640px) and (min-width:901px){#home ol{display:none}}
 #home li b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f3dc8a,#c9a033);color:var(--navy);font-size:13px;box-shadow:0 2px 6px rgba(120,90,20,.35)}
-.gbtn{position:relative;border:0;border-radius:18px;padding:18px 26px;font-weight:800;font-size:19px;letter-spacing:.08em;color:var(--navy);background:linear-gradient(180deg,#fbe9a6 0%,#e2bf4f 45%,#b88d22 100%);box-shadow:0 7px 0 #8a6914,0 16px 30px rgba(138,105,20,.45),inset 0 2px 0 rgba(255,255,255,.75);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.gbtn{position:relative;border:0;border-radius:18px;padding:18px 26px;font-weight:800;font-size:19px;letter-spacing:.05em;line-height:1.15;color:var(--navy);background:linear-gradient(180deg,#fbe9a6 0%,#e2bf4f 45%,#b88d22 100%);box-shadow:0 7px 0 #8a6914,0 16px 30px rgba(138,105,20,.45),inset 0 2px 0 rgba(255,255,255,.75);transition:transform .15s,box-shadow .15s;overflow:hidden}
 .gbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 3.2s infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 .gbtn:hover{transform:translateY(-2px)}
@@ -149,7 +152,11 @@ body[data-screen=game] #home,body[data-screen=result] #home{transform:translateX
 <style>
 #panel{position:fixed;left:16px;top:84px;bottom:96px;width:max(300px,23vw);padding:22px;z-index:9;display:flex;flex-direction:column;gap:14px;overflow:auto;transform:translateX(-120%);opacity:0;transition:transform .8s cubic-bezier(.7,0,.2,1) .2s,opacity .6s .2s}
 body[data-screen=game] #panel{transform:none;opacity:1}
-#panel .hw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#panel .hw{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+#panel>*,#result>*,#home>*{flex-shrink:0}
+#panel.won .how,#panel.won #hintbox{display:none!important}
+#panel .pbtns{position:sticky;bottom:-22px;z-index:2;margin-left:-6px;margin-right:-6px;padding:10px 6px 12px;background:linear-gradient(180deg,rgba(255,251,242,0),rgba(255,251,242,.96) 26%);border-radius:0 0 14px 14px}
+@media(max-height:820px) and (min-width:901px){#panel{padding:16px;gap:10px}#panel .hw h2{font-size:18px}.chip.mode{font-size:11px;padding:3px 9px}#qbox{padding:14px}#qtext{font-size:17px}#feedback{font-size:15px}#panel .pbtns{bottom:-16px}.how{font-size:12.5px;padding:8px 10px}}
 #panel .hw h2{margin:0;font-family:"Noto Serif",serif;font-size:20px;white-space:nowrap}
 .chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-weight:700;font-size:12.5px;background:var(--navy);color:var(--gold2);white-space:nowrap}
 .chip.mode{background:rgba(212,175,55,.2);color:#6d5410;border:1px solid var(--line)}
@@ -166,7 +173,7 @@ body[data-screen=game] #panel{transform:none;opacity:1}
 #hintbox b{color:#8c6d16}
 #feedback{min-height:24px;font-weight:800;font-size:16px}
 #feedback.ok{color:var(--green)}#feedback.bad{color:var(--red)}
-#fact{display:none;font-size:13.5px;padding:12px 14px;border-radius:12px;background:rgba(46,139,87,.09);border:1px solid rgba(46,139,87,.35)}
+#fact{display:none;font-size:13px;line-height:1.45;padding:12px 14px;border-radius:12px;background:rgba(46,139,87,.09);border:1px solid rgba(46,139,87,.35)}
 #fact.on{display:block;animation:qpop .4s}
 .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 #b-next.ready{background:linear-gradient(180deg,#fbe9a6,#e2bf4f 50%,#b88d22);border-color:#b88d22;box-shadow:0 0 0 4px rgba(212,175,55,.3);animation:pulse 1.4s infinite}
@@ -248,6 +255,8 @@ body[data-screen=result] #mapctl,body[data-screen=result] #yearinfo{display:none
 #result{position:fixed;right:24px;top:84px;bottom:24px;width:min(440px,calc(100% - 48px));padding:26px;z-index:12;display:flex;flex-direction:column;gap:14px;overflow:auto;transform:translateX(120%);transition:transform .9s cubic-bezier(.2,.8,.2,1) .6s}
 body[data-screen=result] #result{transform:none}
 #result h2{margin:0;font-family:"Noto Serif",serif;font-size:30px;line-height:1.1}
+#result{gap:clamp(8px,1.6vh,14px)}
+@media(max-height:760px){#result h2{font-size:24px}#award{font-size:23px!important}.rbox{padding:8px 12px}.rbox strong{font-size:20px}}
 #award{font-family:"Noto Serif",serif;font-size:28px;font-weight:800;background:linear-gradient(180deg,#e9cd6b,#9c7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rbox{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid var(--line)}
@@ -259,7 +268,7 @@ body[data-screen=result] #result{transform:none}
 .rlist span{text-align:center;padding:6px 0;border-radius:8px;font-weight:800;font-size:13px;background:#eee;color:#888}
 .rlist span.ok{background:linear-gradient(180deg,#f8e7a4,#d9b440);color:var(--navy)}
 .rlist span.h{box-shadow:inset 0 0 0 2px #2b6b8c}
-@media(max-width:900px){#result{right:8px;left:8px;width:auto;top:auto;bottom:8px;max-height:58vh;padding:16px}}
+@media(max-width:900px){#result{right:8px;left:8px;width:auto;top:auto;bottom:8px;max-height:62vh;padding:14px;gap:8px}#result h2{font-size:22px}#award{font-size:20px!important}.rbox{padding:6px 10px}.rbox strong{font-size:17px}.rlist span{padding:3px 0}#result>.mini,#result>.kick{display:none}}
 </style>
 <section id="result" class="glass" aria-live="polite">
  <div class="kick" style="font-weight:700;color:#8c6d16;font-size:12.5px">Тапсырма аяқталды</div>
@@ -1890,7 +1899,7 @@ const UI=(function(){
   $('qtext').textContent=S.mode==='find'?q.find:q.orig;$('modechip').textContent=S.mode==='find'?'Аймақты тап':'Біліміңді тексер';
   $('howtext').textContent=q.city?'Бұл тапсырмада аймақты емес, қала орналасқан нүктені (белгіні) бас.':'Картадағы тиісті аймақты бас. Картаны айналдырып, жақындатуға болады.';
   const qb=$('qbox');qb.classList.remove('pop');void qb.offsetWidth;qb.classList.add('pop');
-  $('feedback').textContent='';$('feedback').className='';$('fact').className='';$('hintbox').className='';$('hintbox').innerHTML='';
+  $('panel').classList.remove('won');$('panel').scrollTop=0;$('feedback').textContent='';$('feedback').className='';$('fact').className='';$('hintbox').className='';$('hintbox').innerHTML='';
   $('b-next').classList.toggle('ready',p.done||p.skipped||p.shown);$('b-next').textContent=S.idx===QS.length-1?'Нәтижені көру →':'Келесі сұрақ →';
   if(q.y!==S.year){goYear(q.y);if(q.y===1924&&S.idx>0)yearBig('1924 жыл')}else V.refresh();
   if(q.y===1925)V.home(1.4);
@@ -1912,7 +1921,7 @@ const UI=(function(){
   else{const add=STATUS[S.year][id]==='add';V.celebrate(id,add);if(add)setTimeout(()=>yearBig('1924 жыл'),900);star(from)}
   toast('Жарайсың! Дұрыс жауап!','ok');$('feedback').textContent='Жарайсың! Дұрыс жауап! +1 ұпай';$('feedback').className='ok';
   const f=q.city?'Қызылорда (бұрынғы Ақмешіт) — 1925–1929 жж. республика астанасы. Астана Орынбордан көшірілді.':REG[id].fact;if(f){$('fact').textContent=f;$('fact').className='on'}
-  $('b-next').classList.add('ready');updStats()}
+  $('b-next').classList.add('ready');$('panel').classList.add('won');$('panel').scrollTop=0;updStats()}
  function next(){SND.click();const p=S.pq[S.order[S.idx]];if(!(p.done||p.shown))p.skipped=true;
   if(S.idx>=QS.length-1){results();return}S.idx++;if(!curQ().city)V.home(1.2);showQ()}
  function hint(){const qi=S.order[S.idx],q=QS[qi],p=S.pq[qi];p.hint=true;SND.click();
