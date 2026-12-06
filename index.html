@@ -182,7 +182,7 @@ body[data-screen=game] #panel{transform:none;opacity:1}
 @media(max-width:900px){#panel{left:8px;right:8px;top:auto;bottom:78px;width:auto;max-height:42vh;padding:12px;gap:8px;transform:translateY(130%)}#panel .how,#panel .hw .chip.mode{display:none}#qtext{font-size:16px}#qbox{padding:12px}}
 </style>
 <aside id="panel" class="glass" aria-live="polite">
- <div class="hw"><h2>Үй тапсырмасы</h2><span class="chip mode" id="modechip">Аймақты тап</span></div>
+ <div class="hw"><h2>Үй тапсырмасы</h2></div>
  <div id="qbox"><div class="qn"><span id="qlabel">1-тапсырма</span><span id="qyear">1920 ж.</span></div><p id="qtext">…</p></div>
  <div class="how"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a8841c" stroke-width="2"><path d="M9 11V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v3m-8-2a2 2 0 0 0-4 0v3c0 4 3 7 7 7h1a6 6 0 0 0 6-6v-2"/></svg><span id="howtext">Картадағы тиісті аймақты бас. Картаны екі саусақпен үлкейтіп, айналдыра аласың.</span></div>
  <div id="feedback" role="status"></div>
@@ -311,10 +311,6 @@ body[data-screen=result] #result{transform:none}
 <div id="teacher" role="dialog" aria-modal="true" aria-label="Мұғалім панелі">
  <div class="card glass">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Мұғалім панелі</h2><button class="ib" id="t-close" aria-label="Жабу"><svg viewBox="0 0 24 24" stroke="#102A43" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="row">
-   <span style="font-weight:700">Сұрақ режимі:</span>
-   <div class="seg" id="t-mode"><button data-m="find" class="on">Аймақты тап</button><button data-m="check">Біліміңді тексер</button></div>
-  </div>
   <div class="row">
    <label class="sw"><input type="checkbox" id="t-labels"> Тарихи атауларды көрсету</label>
    <label class="sw"><input type="checkbox" id="t-timer"> Таймер (60 сек / сұрақ)</label>
@@ -1466,25 +1462,25 @@ const CTX={1920:[['РКФСР',[57,55.6]],['РКФСР',[80,54.9]],['Түркі�
  1925:[['РКФСР',[57,55.6]],['РКФСР',[80,54.9]],['Өзбек КСР',[64.3,40.6]],['Түрікмен КСР',[57.3,40.3]],['Қарақырғыз АО',[75.6,41.6]],['ҚЫТАЙ',[85.8,44.6]]]};
 
 const QS=[
- {y:1920,ans:'semey',grp:'obl',find:'Қырғыз (Қазақ) АКСР құрамына кірген Семей облысын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет.',
+ {y:1920,ans:'semey',grp:'obl',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет',a:'Семей облысы',
   hint:'Республиканың <b>шығысында</b> ізде: Ертіс өзенінің бойы, Балқаш көлінің солтүстік-шығысы, Алтай тауларына дейін.'},
- {y:1920,ans:'akmola',grp:'obl',find:'Қырғыз (Қазақ) АКСР құрамына кірген Ақмола облысын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет.',
+ {y:1920,ans:'akmola',grp:'obl',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет',a:'Ақмола облысы',
   hint:'Картаның <b>орталығы мен солтүстігінде</b>: Есіл өзені ағатын аймақ. Батысында — Торғай, шығысында — Семей облысы.'},
- {y:1920,ans:'torgai',grp:'obl',find:'Қырғыз (Қазақ) АКСР құрамына кірген Торғай облысын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет.',
+ {y:1920,ans:'torgai',grp:'obl',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет',a:'Торғай облысы',
   hint:'<b>Арал теңізінің солтүстігінде</b>, Тобыл және Торғай өзендерінің бойы. Орал облысы мен Ақмола облысының арасы.'},
- {y:1920,ans:'oral',grp:'obl',find:'Қырғыз (Қазақ) АКСР құрамына кірген Орал облысын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет.',
+ {y:1920,ans:'oral',grp:'obl',orig:'Қырғыз (Қазақ) АКСР құрамына кірген 1 облысты көрсет',a:'Орал облысы',
   hint:'Республиканың <b>солтүстік-батысы</b>: Жайық өзенінің бойы, Каспий теңізінің солтүстік жағалауы.'},
- {y:1920,ans:'bukey',grp:'gub',find:'Астрахан губерниясынан Қырғыз (Қазақ) АКСР құрамына кірген Бөкей Ордасына қатысты аумақты картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген губерния.',
+ {y:1920,ans:'bukey',grp:'gub',orig:'Қырғыз (Қазақ) АКСР құрамына кірген губерния',a:'Астрахан губерниясының бұрынғы (Бөкей Ордасының бір бөлігі) кірді',
   hint:'Ең <b>батыста</b>, Еділ мен Жайық өзендерінің аралығы. Астрахан губерниясының бәрі емес — тек Каспийдің солтүстігіндегі Бөкей Ордасы жері!'},
- {y:1920,ans:'mang',grp:'mang',find:'Қырғыз (Қазақ) АКСР құрамына кірген Маңғыстау және Каспий маңы аймағын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген аймақ.',
+ {y:1920,ans:'mang',grp:'mang',orig:'Қырғыз (Қазақ) АКСР құрамына кірген аймақ',a:'Маңғыстау және Каспий маңы',
   hint:'<b>Оңтүстік-батыста</b>: Каспий теңізінің шығыс жағалауы, Маңғыстау түбегі мен Үстірт.'},
- {y:1920,ans:'oren',grp:'gub',find:'Қырғыз (Қазақ) АКСР құрамына кірген Орынбор губерниясын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР құрамына кірген губерния.',
+ {y:1920,ans:'oren',grp:'gub',orig:'Қырғыз (Қазақ) АКСР құрамына кірген губерния',a:'Орынбор губерниясы',
   hint:'<b>Солтүстік-батыста</b>, Жайық өзенінің жоғарғы ағысы. Орал облысының солтүстік-шығысы, қазіргі Ресей аумағы. Республиканың алғашқы астанасы осында.'},
- {y:1924,ans:'syr',grp:'add',find:'1924 жылы Қырғыз (Қазақ) АКСР құрамына қосылған Сырдария облысын картадан көрсет.',orig:'1924 жылы Қырғыз (Қазақ) АКСР құрамына кірген облыс.',
+ {y:1924,ans:'syr',grp:'add',orig:'1924 жылы Қырғыз (Қазақ) АКСР құрамына кірген облыс',a:'Сырдария',
   hint:'<b>Оңтүстікте</b>: Сырдария өзенінің бойы, Арал теңізінен шығысқа қарай, Қаратау тауларына дейін.'},
- {y:1924,ans:'zhet',grp:'add',find:'1924 жылы Қырғыз (Қазақ) АКСР құрамына қосылған Жетісу облысын картадан көрсет.',orig:'1924 жылы Қырғыз (Қазақ) АКСР құрамына кірген облыс.',
+ {y:1924,ans:'zhet',grp:'add',orig:'1924 жылы Қырғыз (Қазақ) АКСР құрамына кірген облыс',a:'Жетісу',
   hint:'<b>Оңтүстік-шығыста</b>: Балқаш көлінің оңтүстігі, Іле өзені мен Алатау тауларына дейінгі өңір.'},
- {y:1925,ans:'kzo',grp:'city',city:true,find:'Қырғыз (Қазақ) АКСР-нің екінші астанасын картадан көрсет.',orig:'Қырғыз (Қазақ) АКСР-нің екінші астанасын көрсет.',
+ {y:1925,ans:'kzo',grp:'city',city:true,orig:'Қырғыз (Қазақ) АКСР-нің екінші астанасын көрсет',a:'Қызылорда',
   hint:'Бұл — <b>қала</b>. Сырдария өзенінің төменгі ағысында, Арал теңізінен оңтүстік-шығысқа қарай ізде. 1925 жылға дейін Ақмешіт деп аталған.'}
 ];
 const GHINT={obl:'Республика құрамындағы <b>облыстардың</b> бірін таңда: солтүстік, орталық және шығыс өңірдегі ірі аймақтар.',
@@ -1896,7 +1892,7 @@ const UI=(function(){
  function newGame(keepOrder){S.pq=QS.map(()=>({done:false,wrong:0,hint:false,shown:false,skipped:false,got:null}));S.found=new Set();S.score=0;S.idx=0;S.t0=Date.now();S.ingame=true;if(!keepOrder)S.order=[0,1,2,3,4,5,6,7,8,9];V.clearFx();V.refresh()}
  function showQ(){const qi=S.order[S.idx],q=QS[qi],p=S.pq[qi];lock=false;
   $('qlabel').textContent=(S.idx+1)+'-тапсырма';$('qyear').textContent=q.y+' ж. картасы';
-  $('qtext').textContent=S.mode==='find'?q.find:q.orig;$('modechip').textContent=S.mode==='find'?'Аймақты тап':'Біліміңді тексер';
+  $('qtext').textContent=q.orig;
   $('howtext').textContent=q.city?'Бұл тапсырмада аймақты емес, қала орналасқан нүктені (белгіні) бас.':'Картадағы тиісті аймақты бас. Картаны айналдырып, жақындатуға болады.';
   const qb=$('qbox');qb.classList.remove('pop');void qb.offsetWidth;qb.classList.add('pop');
   $('panel').classList.remove('won');$('panel').scrollTop=0;$('feedback').textContent='';$('feedback').className='';$('fact').className='';$('hintbox').className='';$('hintbox').innerHTML='';
@@ -1906,7 +1902,7 @@ const UI=(function(){
   updStats();startTimer()}
  function startTimer(){clearInterval(tmrH);$('tmr').classList.toggle('on',S.timer&&S.ingame);if(!S.timer)return;tLeft=60;$('tmrv').textContent=tLeft;$('tmr').classList.remove('low');
   tmrH=setInterval(()=>{const p=S.pq[S.order[S.idx]];if(p.done||p.skipped||p.shown||S.screen!=='game'){clearInterval(tmrH);return}tLeft--;$('tmrv').textContent=tLeft;$('tmr').classList.toggle('low',tLeft<=10);if(tLeft<=0){clearInterval(tmrH);p.skipped=true;$('feedback').textContent='Уақыт бітті! Келесі сұраққа өт.';$('feedback').className='bad';$('b-next').classList.add('ready');SND.bad();updStats()}},1000)}
- function accepted(q){if(S.mode==='find')return[q.ans];return GROUPS[q.grp].filter(id=>!S.found.has(id))}
+ function accepted(q){return GROUPS[q.grp].filter(id=>!S.found.has(id))}
  function onPick(h){if(S.edit||!h)return;
   if(!S.ingame||S.screen!=='game'){if(h.kind==='region'){SND.click();V.focus(h.id,false)}return}
   const qi=S.order[S.idx],q=QS[qi],p=S.pq[qi];
@@ -1925,7 +1921,7 @@ const UI=(function(){
  function next(){SND.click();const p=S.pq[S.order[S.idx]];if(!(p.done||p.shown))p.skipped=true;
   if(S.idx>=QS.length-1){results();return}S.idx++;if(!curQ().city)V.home(1.2);showQ()}
  function hint(){const qi=S.order[S.idx],q=QS[qi],p=S.pq[qi];p.hint=true;SND.click();
-  $('hintbox').innerHTML='💡 '+(S.mode==='check'&&GHINT[q.grp]&&GROUPS[q.grp].length>1?GHINT[q.grp]+'<br><span class="mini">'+q.hint+'</span>':q.hint);$('hintbox').className='on'}
+  $('hintbox').innerHTML='💡 '+(GHINT[q.grp]&&GROUPS[q.grp].length>1?GHINT[q.grp]+'<br><span class="mini">'+q.hint+'</span>':q.hint);$('hintbox').className='on'}
  function results(){S.ingame=false;clearInterval(tmrH);setScreen('result');goYear(1925,true);S.ingame=true;V.refresh();S.ingame=false;
   const n=QS.length,sc=S.score,wr=S.pq.reduce((a,p)=>a+p.wrong,0),sec=Math.round((Date.now()-S.t0)/1000);
   $('r-score').textContent=sc+' / '+n;$('r-correct').textContent=S.pq.filter(p=>p.done).length;$('r-wrong').textContent=wr;$('r-time').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
@@ -1936,8 +1932,8 @@ const UI=(function(){
  function start(){SND.ac();SND.click();newGame(true);setScreen('game');V.home(1.6);SND.whoosh();showQ()}
  function toHome(){S.ingame=false;clearInterval(tmrH);V.clearFx();setScreen('home');goYear(1920,true);V.refresh();V.home(1.6)}
  // мұғалім
- function tList(){$('t-list').innerHTML=S.order.map((qi,i)=>{const q=QS[qi];const nm=q.city?'Қызылорда қаласы':REG[q.ans].n+(q.ans==='bukey'?' (Астрахан губерниясынан қосылған аумақ)':'');return `<div class="tq"><b>${i+1}</b><div><div>${S.mode==='find'?q.find:q.orig}</div><div class="a">Дұрыс жауап: ${nm} · ${q.y} ж.</div></div><button class="sbtn" data-go="${i}">Таңдау</button></div>`}).join('')}
- function openT(){tList();$('t-labels').checked=S.labels;$('t-timer').checked=S.timer;document.querySelectorAll('#t-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));$('teacher').classList.add('on')}
+ function tList(){$('t-list').innerHTML=S.order.map((qi,i)=>{const q=QS[qi];const nm=q.a;return `<div class="tq"><b>${i+1}</b><div><div>${q.orig}</div><div class="a">Жауабы: ${nm} · ${q.y} ж.</div></div><button class="sbtn" data-go="${i}">Таңдау</button></div>`}).join('')}
+ function openT(){tList();$('t-labels').checked=S.labels;$('t-timer').checked=S.timer;$('teacher').classList.add('on')}
  function closeT(){$('teacher').classList.remove('on')}
  function bind(){
   $('b-start').onclick=start;$('b-next').onclick=next;$('b-hint').onclick=hint;
@@ -1952,11 +1948,10 @@ const UI=(function(){
   $('b-info').onclick=()=>{SND.click();setInfo(document.body.classList.contains('noinfo'))};
   document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{SND.click();setInfo(false)});
   $('b-teacher').onclick=openT;$('t-close').onclick=closeT;$('teacher').onclick=e=>{if(e.target.id==='teacher')closeT()};
-  document.querySelectorAll('#t-mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;LS.set('mode',S.mode);document.querySelectorAll('#t-mode button').forEach(x=>x.classList.toggle('on',x===b));tList();if(S.screen==='game'){newGame(true);showQ()}});
   $('t-labels').onchange=e=>{S.labels=e.target.checked;LS.set('labels',S.labels);V.refresh()};
   $('t-timer').onchange=e=>{S.timer=e.target.checked;LS.set('timer',S.timer);if(S.screen==='game')startTimer()};
   $('t-shuffle').onclick=()=>{const o=S.order.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}S.order=o;newGame(true);tList();closeT();setScreen('game');V.home(1.2);showQ()};
-  $('t-show').onclick=()=>{if(S.screen!=='game'){closeT();return}const qi=S.order[S.idx],q=QS[qi],p=S.pq[qi];closeT();if(!p.done)p.shown=true;V.showAnswer(q.ans);$('feedback').textContent='Мұғалім дұрыс жауапты көрсетті (ұпай берілмейді).';$('feedback').className='';$('b-next').classList.add('ready');updStats()};
+  $('t-show').onclick=()=>{if(S.screen!=='game'){closeT();return}const qi=S.order[S.idx],q=QS[qi],p=S.pq[qi];closeT();if(!p.done)p.shown=true;V.showAnswer(S.found.has(q.ans)?(accepted(q)[0]||q.ans):q.ans);$('feedback').textContent='Мұғалім дұрыс жауапты көрсетті (ұпай берілмейді).';$('feedback').className='';$('b-next').classList.add('ready');updStats()};
   $('t-reset').onclick=()=>{newGame(true);if(S.screen==='game')showQ();closeT();toast('Ұпайлар қалпына келтірілді','ok')};
   $('t-restart').onclick=()=>{V.showTrophy(false);closeT();start()};
   $('t-list').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;closeT();if(S.screen!=='game'){newGame(true);setScreen('game')}S.idx=+b.dataset.go;V.home(1.2);showQ()};
